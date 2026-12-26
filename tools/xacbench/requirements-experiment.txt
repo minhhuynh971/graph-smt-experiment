@@ -1,0 +1,4 @@
+# Separate environment for the previously validated xacBench corpus.
+# This does not change the historical project pin in ../../pyproject.toml.
+z3-solver==4.16.0.0
+defusedxml==0.7.1

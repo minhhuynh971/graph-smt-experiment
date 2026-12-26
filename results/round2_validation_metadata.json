@@ -1,0 +1,25 @@
+{
+  "config_sha256": "2d59ac000ced3c722a05173a60f337051dd690b752959950a132aecb0fd4f968",
+  "control_ledger_sha256": "66b6e09fa61f072a3b593bc166f187bcb513c7bd9c7379d012ae2b1dd2c8e35f",
+  "cpu_governor": "unavailable",
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "executions_per_structural_cell": 1,
+  "invariants": {
+    "all_certified_safe": true,
+    "all_semantic_controls_passed": true,
+    "no_residual_witnesses": true,
+    "participant_sets_equal": true,
+    "source_graph_smt_correspondence": true
+  },
+  "logical_cpu_count": 5,
+  "memory_limit_bytes": -1,
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "protocol_sha256": "b3fe4cc4986c2c19469d8f0bc779c52cd2bf5ae4e35dd4b37aca7a4cfa165879",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "raw_sha256": "495383cdebd19ef7c529ea928318d4b6f1b3ff8ce2f999cefb0f5316bd91a6b3",
+  "rows": 54,
+  "schema": "journal-round2-validation/1.1",
+  "semantic_controls": 12,
+  "timeout_ms": 10000,
+  "z3": "5.0.0"
+}

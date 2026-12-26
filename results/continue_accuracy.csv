@@ -1,0 +1,2 @@
+dataset,N,candidates,independent_redundant,true_positive,false_positive,false_negative,precision,independent_recall,sequential_removed,remaining,final_equivalent
+continue_permit_derivative,338,107,146,107,0,39,1.0,0.7329,107,231,True

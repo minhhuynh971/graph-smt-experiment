@@ -1,0 +1,23 @@
+{
+  "attributes": [
+    {
+      "id": "x",
+      "side": "user",
+      "kind": "boolean",
+      "domain": [
+        "2",
+        "true"
+      ]
+    },
+    {
+      "id": "action",
+      "side": "action",
+      "kind": "categorical",
+      "domain": [
+        "read",
+        "write"
+      ]
+    }
+  ],
+  "action_id": "action"
+}

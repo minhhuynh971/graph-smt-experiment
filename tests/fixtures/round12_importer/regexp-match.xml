@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Policy xmlns="urn:oasis:names:tc:xacml:3.0:core:schema:wd-17" PolicyId="regex-counterexample"
+ RuleCombiningAlgId="urn:oasis:names:tc:xacml:1.0:rule-combining-algorithm:permit-overrides">
+ <Target/>
+ <Rule RuleId="regex-rule" Effect="Permit">
+  <Target><AnyOf><AllOf>
+   <Match MatchId="urn:oasis:names:tc:xacml:1.0:function:string-regexp-match">
+    <AttributeValue DataType="http://www.w3.org/2001/XMLSchema#string">a.*</AttributeValue>
+    <AttributeDesignator AttributeId="x" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#string" MustBePresent="true"/>
+   </Match>
+  </AllOf></AnyOf></Target>
+ </Rule>
+</Policy>

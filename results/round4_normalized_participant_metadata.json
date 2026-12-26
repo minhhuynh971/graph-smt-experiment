@@ -1,0 +1,22 @@
+{
+  "config_sha256": "ee51e11e9351daef17aef5ebc6fe705b89f5dc44491c0838b05e7d018a637f96",
+  "generated_utc": "2026-10-28T12:10:16.693465+00:00",
+  "logical_cpu_count": 5,
+  "machine": "x86_64",
+  "memory_limit": "unsupported",
+  "participant_mismatches": 0,
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "protocol_path": "docs/protocols/round4-normalized-participant-f1014b5c3b4772b26b21203efbba6cb5b414ab5719ddb2e02e72fb12fc97ebdb.md",
+  "protocol_sha256": "f1014b5c3b4772b26b21203efbba6cb5b414ab5719ddb2e02e72fb12fc97ebdb",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "queries_sha256": "f1a9fc026f75c55c4cfcc7d2950c30cc0c2d42545d6a8fdfbc6e7bdf16aaa2b7",
+  "query_rows": 1773,
+  "query_timeout_ms": 10000,
+  "run_rows": 99,
+  "runs_sha256": "668a4802547672fb568de73b2bb4362733dbf487258a3ba129f275ecebd10ffe",
+  "schema": "round4-normalized-participant-metadata/1.0",
+  "summary_sha256": "332ecec30eb0355cacb64da4ea5d1002bd2a7a1d30d2b28ffbdafb002aeb8cf3",
+  "unknown_or_timeout": 0,
+  "wall_timeout": "unsupported",
+  "z3": "5.0.0"
+}

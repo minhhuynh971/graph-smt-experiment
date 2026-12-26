@@ -1,0 +1,78 @@
+{
+  "auto_relevant_records": 40,
+  "coverage": "Crossref and OpenAlex metadata; English bibliographic queries; 2000-2026",
+  "deduplicated_records": 47,
+  "exclusion_rule": "Unrelated domain use of policy/graph/repair; no access-control method; duplicate record.",
+  "executed_utc": "2026-10-29T00:24:32.880892+00:00",
+  "failed_searches": [
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "attribute based access control policy repair SMT graph",
+      "source": "crossref",
+      "url": "https://api.crossref.org/works?query.bibliographic=attribute%20based%20access%20control%20policy%20repair%20SMT%20graph&filter=from-pub-date:2000-01-01,until-pub-date:2026-12-31&rows=20"
+    },
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "XACML policy redundancy change impact SMT",
+      "source": "crossref",
+      "url": "https://api.crossref.org/works?query.bibliographic=XACML%20policy%20redundancy%20change%20impact%20SMT&filter=from-pub-date:2000-01-01,until-pub-date:2026-12-31&rows=20"
+    },
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "access control runtime monitor policy repair",
+      "source": "crossref",
+      "url": "https://api.crossref.org/works?query.bibliographic=access%20control%20runtime%20monitor%20policy%20repair&filter=from-pub-date:2000-01-01,until-pub-date:2026-12-31&rows=20"
+    },
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "ABAC graph analysis incremental verification",
+      "source": "crossref",
+      "url": "https://api.crossref.org/works?query.bibliographic=ABAC%20graph%20analysis%20incremental%20verification&filter=from-pub-date:2000-01-01,until-pub-date:2026-12-31&rows=20"
+    },
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "quantitative access control policy repair permissiveness",
+      "source": "crossref",
+      "url": "https://api.crossref.org/works?query.bibliographic=quantitative%20access%20control%20policy%20repair%20permissiveness&filter=from-pub-date:2000-01-01,until-pub-date:2026-12-31&rows=20"
+    },
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "attribute based access control policy repair SMT graph",
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=attribute%20based%20access%20control%20policy%20repair%20SMT%20graph&filter=from_publication_date:2000-01-01,to_publication_date:2026-12-31&per-page=20"
+    },
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "XACML policy redundancy change impact SMT",
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=XACML%20policy%20redundancy%20change%20impact%20SMT&filter=from_publication_date:2000-01-01,to_publication_date:2026-12-31&per-page=20"
+    },
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "access control runtime monitor policy repair",
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=access%20control%20runtime%20monitor%20policy%20repair&filter=from_publication_date:2000-01-01,to_publication_date:2026-12-31&per-page=20"
+    },
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "ABAC graph analysis incremental verification",
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=ABAC%20graph%20analysis%20incremental%20verification&filter=from_publication_date:2000-01-01,to_publication_date:2026-12-31&per-page=20"
+    },
+    {
+      "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "query": "quantitative access control policy repair permissiveness",
+      "source": "openalex",
+      "url": "https://api.openalex.org/works?search=quantitative%20access%20control%20policy%20repair%20permissiveness&filter=from_publication_date:2000-01-01,to_publication_date:2026-12-31&per-page=20"
+    }
+  ],
+  "fallback_bibliography": "../journal-paper/references.bib",
+  "fallback_bibliography_sha256": "c522283e336896ce4b86b14023fe1a8988dbdef90cdf458670be64a3242722b9",
+  "fallback_records_read": 47,
+  "inclusion_rule": "Title or metadata indicates access-control policy analysis, verification, monitoring, refinement, repair, or closely related authorization work.",
+  "limitation": "Metadata search cannot establish exhaustive absence or feature support; failed APIs remain visible and retained systems require source-level verification.",
+  "schema": "literature-audit-manifest/1.0",
+  "screening_file": "screening.csv",
+  "screening_sha256": "4fc3972f8f2f4daa3ea56189255b0f71a0d28f169f8057f0b0284a7a05200452",
+  "searches": []
+}

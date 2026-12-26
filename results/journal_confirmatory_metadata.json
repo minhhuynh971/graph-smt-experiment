@@ -1,0 +1,66 @@
+{
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20261026,
+  "confirmatory_repetitions": {
+    "forbidden-transitive:n100": 15,
+    "forbidden-transitive:n200": 10,
+    "forbidden-transitive:n25": 10,
+    "insert-delete:n100": 10,
+    "insert-delete:n200": 10,
+    "insert-delete:n25": 10,
+    "protected-state-modification:n100": 10,
+    "protected-state-modification:n200": 10,
+    "protected-state-modification:n25": 10
+  },
+  "families": [
+    "insert-delete",
+    "forbidden-transitive",
+    "protected-state-modification"
+  ],
+  "generated_utc": "2026-10-27T03:18:45.979536+00:00",
+  "invariants": {
+    "all_certified_safe": true,
+    "loss_outside_guard": 0,
+    "participant_false_rejections": 0,
+    "residual_witnesses": 0,
+    "unknown_or_timeout": 0
+  },
+  "logical_cpu_count": 5,
+  "machine": "x86_64",
+  "order_seed": 20261027,
+  "pilot_log_ratio_sd": {
+    "forbidden-transitive:n100": 0.19255514098918478,
+    "forbidden-transitive:n200": 0.04168855784470729,
+    "forbidden-transitive:n25": 0.047079509985909686,
+    "insert-delete:n100": 0.06992798327174142,
+    "insert-delete:n200": 0.07491434836881253,
+    "insert-delete:n25": 0.10396845833015936,
+    "protected-state-modification:n100": 0.10179669613623243,
+    "protected-state-modification:n200": 0.03429392102939025,
+    "protected-state-modification:n25": 0.03922957944761148
+  },
+  "pilot_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "protocol_path": "docs/empirical-protocol.md",
+  "protocol_sha256": "b1740dc722324edcfcc0e80e23ed372536011867dfe9c7dbec2e5e1b50c4eff7",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "raw_sha256": "0a3d25e115b1394ba378c82a0d131f004762d408798b64019da7caf120cf505a",
+  "sizes": [
+    25,
+    100,
+    200
+  ],
+  "summary_sha256": "590aefd74e929ab8c84059ae1d52d1ffcf1877a3cb7ac211e87af09668189764",
+  "z3": "5.0.0"
+}

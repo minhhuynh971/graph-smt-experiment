@@ -1,0 +1,13 @@
+{
+  "schema": "journal-confirmatory-historic-reconciliation/1.0",
+  "historic_metadata": "results/journal_confirmatory_metadata.json",
+  "historic_metadata_sha256": "2687eae2a6df2dd4f95f015ec2e407ec07d5aa89c1939ce62c0ee1c8114ebc63",
+  "historic_recorded_path": "docs/empirical-protocol.md",
+  "historic_recorded_sha256": "b1740dc722324edcfcc0e80e23ed372536011867dfe9c7dbec2e5e1b50c4eff7",
+  "recovered_path": "docs/protocols/journal-confirmatory-b1740dc722324edcfcc0e80e23ed372536011867dfe9c7dbec2e5e1b50c4eff7.md",
+  "recovered_sha256": "b1740dc722324edcfcc0e80e23ed372536011867dfe9c7dbec2e5e1b50c4eff7",
+  "recovery_commit": "be581d576f9cccf3ffd18f46e1721cc55b56ac65",
+  "recovery_command": "git show be581d576f9cccf3ffd18f46e1721cc55b56ac65:draft_v2_graph_smt/docs/empirical-protocol.md",
+  "current_mutable_path_sha256": "b3fe4cc4986c2c19469d8f0bc779c52cd2bf5ae4e35dd4b37aca7a4cfa165879",
+  "explanation": "The original path was extended after the confirmatory run with Round 2 material. The digest-named recovered file is byte-identical to the historic blob; the historic metadata remains unchanged."
+}

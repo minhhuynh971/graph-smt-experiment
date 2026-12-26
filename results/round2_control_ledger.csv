@@ -1,0 +1,13 @@
+control_id,mechanism,control_class,alteration,expected_detector,passed,status
+C01,target-inheritance,altered-fixture,weakened in-memory policy fixture,direct-policy semantic mismatch,True,pass
+C02,occurrence-identity,targeted-invariant,duplicate-id set invariant,duplicate occurrence identifier,True,pass
+C03,hierarchy-closure,altered-fixture,equality substituted for subtree predicate,descendant request mismatch,True,pass
+C04,ordered-encoding,altered-fixture,equality substituted for ordered predicate,upper ordinal request mismatch,True,pass
+C05,event-matching,altered-fixture,terminal event action changed,changed action does not reach BAD,True,pass
+C06,monitor-update,targeted-invariant,expected state-transition assertion,compiled transition reaches ARMED,True,pass
+C07,guard-binding,shared-code-consistency,binding-aware trace consistency check,binding-blind and exact trace oracles disagree,True,pass
+C08,complement-construction,altered-fixture,unstrengthened replacement fixture,rewrite fidelity counterexample,True,pass
+C09,participant-set,targeted-invariant,unsafe-source-policy assertion,residual unsafe witness,True,pass
+C10,graph-rewrite-branch,altered-fixture,missing rewrite branch fixture,rewrite fidelity counterexample,True,pass
+C11,dependency-edge,altered-fixture,dependency edge removed from fixture,dependency closure mismatch,True,pass
+C12,cached-assertion-binding,altered-fixture,cached formula hash changed,formula hash mismatch,True,pass

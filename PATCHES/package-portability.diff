@@ -1,0 +1,143 @@
+--- canonical/run_experiments.py
++++ package/run_experiments.py
+@@ -34,7 +34,7 @@
+ )
+ SAFETY_FAMILIES = ("insert-delete", "forbidden-transitive", "protected-state-modification")
+ STUDIES: dict[str, dict[str, Any]] = {
+-    "corpus-scaling": {"module": "run_corpus_scaling", "cost": "high", "description": "Generated 100/1000/10000-rule scaling and initial-cleanup ablation"},
++    "corpus-scaling": {"module": "run_corpus_scaling", "cost": "high", "description": "Generated 100/1000-rule scaling and initial-cleanup ablation"},
+     "accuracy": {"module": "run_accuracy", "cost": "low", "description": "Typed accuracy harness"},
+     "scaling": {"module": "generate_scaling", "cost": "low", "description": "Generate flat historical benchmark datasets"},
+     "benchmarks": {"module": "run_benchmarks", "cost": "medium", "description": "Historical repeated flat-manifest benchmark"},
+@@ -504,13 +504,18 @@
+     output.mkdir()
+     extra: list[str] = []
+     if slug == "corpus-scaling":
+-        extra = ["--output", str(output), "--sizes", args.sizes or "100,1000,10000",
++        extra = ["--output", str(output), "--sizes", args.sizes or "100,1000",
+                  "--seeds", args.seeds, "--repeats", str(args.repeats if args.repeats is not None else 3),
+                  "--warmups", str(args.warmups if args.warmups is not None else 1),
+                  "--budget-hours", str(args.budget_hours), "--timeout-ms", str(args.timeout_ms),
+                  "--worker-wall-seconds", str(args.worker_wall_seconds),
+-                 "--audit-wall-seconds", str(args.audit_wall_seconds),
+-                 "--protected-manuscript", str(ROOT.parent / "journal-paper" / "main.tex")]
++                 "--audit-wall-seconds", str(args.audit_wall_seconds)]
++        manuscript = (args.protected_manuscript.expanduser().resolve()
++                      if args.protected_manuscript else ROOT.parent / "journal-paper" / "main.tex")
++        if args.protected_manuscript and not manuscript.is_file():
++            raise WorkflowError(f"protected manuscript does not exist: {manuscript}")
++        if manuscript.is_file():
++            extra.extend(["--protected-manuscript", str(manuscript)])
+     elif slug == "accuracy":
+         xml_source = args.xml.expanduser().resolve() if args.xml else ROOT / "data" / "typed" / "typed_accuracy.xml"
+         schema_source = args.schema.expanduser().resolve() if args.schema else ROOT / "data" / "typed" / "typed_accuracy.schema.json"
+@@ -691,6 +696,8 @@
+     study.add_argument("--timeout-ms", type=int, default=5000)
+     study.add_argument("--worker-wall-seconds", type=int, default=3600)
+     study.add_argument("--audit-wall-seconds", type=int, default=7200)
++    study.add_argument("--protected-manuscript", type=Path,
++                       help="optional file whose bytes are checked during corpus-scaling runs")
+     package = commands.add_parser("package", help="create a portable ZIP from an existing run directory")
+     package.add_argument("run_directory", type=Path)
+     package.add_argument("--output", type=Path, help="new directory in the matching output category")
+--- canonical/experiments/run_corpus_scaling.py
++++ package/experiments/run_corpus_scaling.py
+@@ -482,10 +482,15 @@
+         changed = [name for name, digest in self.input_hashes.items() if not (self.output / name).exists() or sha(self.output / name) != digest]
+         save(self.output / 'input-integrity-result.json', {'all_inputs_unchanged': not changed, 'changed_paths': changed})
+         require(not changed, 'generated input files changed during execution')
+-        manuscript_unchanged = self.manuscript_before is None or sha(self.args.protected_manuscript) == self.manuscript_before
+-        save(self.output / 'manuscript-preservation.json', {'path': str(getattr(self.args, 'protected_manuscript', None)),
+-             'before_sha256': self.manuscript_before, 'after_sha256': sha(self.args.protected_manuscript) if self.manuscript_before else None,
+-             'unchanged': manuscript_unchanged, 'scope': 'Exact byte hash; no manuscript edits are performed by this study.'})
++        manuscript_guard_enabled = self.manuscript_before is not None
++        manuscript_unchanged = not manuscript_guard_enabled or sha(self.args.protected_manuscript) == self.manuscript_before
++        save(self.output / 'manuscript-preservation.json', {
++             'guard_enabled': manuscript_guard_enabled,
++             'path': str(self.args.protected_manuscript) if manuscript_guard_enabled else None,
++             'before_sha256': self.manuscript_before,
++             'after_sha256': sha(self.args.protected_manuscript) if manuscript_guard_enabled else None,
++             'unchanged': manuscript_unchanged if manuscript_guard_enabled else None,
++             'scope': 'Exact byte hash; no manuscript edits are performed by this study. Null unchanged means no guard was configured.'})
+         pairs = defaultdict(dict)
+         for row in self.observations:
+             if row['stage'] == 'measured':
+@@ -532,7 +537,9 @@
+             'pipeline_arm_requests': len(self.observations), 'run_status_counts': dict(Counter(r['status'] for r in self.ledger)),
+             'complete_measured_pairs': sum(c['complete_measured_pairs'] for c in matrix), 'matrix': matrix,
+             'audits': self.audits, 'elapsed_seconds': time.monotonic() - self.started,
+-            'budget_hours': self.args.budget_hours, 'all_inputs_unchanged': True, 'manuscript_modified': not manuscript_unchanged,
++            'budget_hours': self.args.budget_hours, 'all_inputs_unchanged': True,
++            'manuscript_guard_enabled': manuscript_guard_enabled,
++            'manuscript_modified': (not manuscript_unchanged) if manuscript_guard_enabled else None,
+             'scope': 'New synthetic finite one-monitor layouts on one host; descriptive comparisons, not an asymptotic or deployment claim.'}
+         save(self.output / 'summary.json', summary)
+         audit_summaries = []
+@@ -618,7 +625,7 @@
+                 upper = max(lower + 1, math.ceil(math.log10(max(values)))) if values else 1
+                 items += [f'<text x="{left}" y="48" font-family="sans-serif" font-size="13">{escape(family)}</text>',
+                           f'<path d="M {left} {top} V {top+height} H {left+width}" fill="none" stroke="#444"/>']
+-                sizes = sorted({s['size'] for s in data}) or [100, 1000, 10000]
++                sizes = sorted({s['size'] for s in data}) or [100, 1000]
+                 min_n, max_n = math.log10(min(sizes)), math.log10(max(sizes))
+                 max_n = max(min_n + 1, max_n)
+                 for tick in sizes:
+@@ -648,7 +655,7 @@
+ def parser():
+     p = argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--output', type=Path)
+-    p.add_argument('--sizes', default='100,1000,10000')
++    p.add_argument('--sizes', default='100,1000')
+     p.add_argument('--seeds', default='20261117,20261118,20261119')
+     p.add_argument('--repeats', type=int, default=3)
+     p.add_argument('--warmups', type=int, default=1)
+--- canonical/experiments/consolidate_corpus_scaling.py
++++ package/experiments/consolidate_corpus_scaling.py
+@@ -78,7 +78,11 @@
+         dataset_checks.append({k: entry[k] for k in ('size', 'seed', 'layout', 'family')})
+     assert load(results / 'input-integrity-result.json')['all_inputs_unchanged']
+     preservation = load(results / 'manuscript-preservation.json')
+-    assert preservation['unchanged'], 'Manuscript byte preservation did not pass'
++    manuscript_guard_enabled = preservation.get('guard_enabled', bool(preservation.get('path')))
++    if manuscript_guard_enabled:
++        assert preservation.get('unchanged') is True, 'Manuscript byte preservation did not pass'
++    else:
++        assert preservation.get('unchanged') is None, 'An unconfigured manuscript guard must not claim verification'
+     source_root = run / 'source-snapshot/draft_v2_graph_smt'
+     for name, digest in protocol['source_hashes'].items():
+         assert sha(source_root / name) == digest, 'Frozen source changed: ' + name
+@@ -112,7 +116,9 @@
+              'dataset_count_by_size': dict(Counter(d['size'] for d in dataset_checks)),
+              'generator_commands_matched_to_successful_executions': True,
+              'all_xml_counts_unique_ids_and_permit_effects_verified': True, 'all_input_hashes_verified': True,
+-             'frozen_source_hashes_verified': True, 'manuscript_byte_preservation_verified': True,
++             'frozen_source_hashes_verified': True,
++             'manuscript_guard_enabled': manuscript_guard_enabled,
++             'manuscript_byte_preservation_verified': manuscript_guard_enabled and preservation.get('unchanged') is True,
+              'paired_statistics_replayed': True, 'replayed_seed_summary_count': len(replay),
+              'complete_measured_pairs': sum(s['complete_pairs'] for s in replay),
+              'run_ledger_audit': ledger_audit,
+@@ -173,7 +179,8 @@
+     shutil.copy2(Path(__file__).resolve(), analysis / 'consolidate_corpus_scaling.py')
+     decisions = load(run / 'checks/implementation-decisions.json') if (run / 'checks/implementation-decisions.json').exists() else []
+     text = ['# Consolidated implementation and experiment results', '', '**Experiment status: ' + summary['status'] + '**', '',
+-            f"Verified {len(dataset_checks)} generator-produced policy files containing {audit['source_rule_count_verified']:,} source rules. Input and frozen-source hashes passed; the manuscript byte-preservation receipt passed.", '',
++            f"Verified {len(dataset_checks)} generator-produced policy files containing {audit['source_rule_count_verified']:,} source rules. Input and frozen-source hashes passed.",
++            ('The configured manuscript byte-preservation check passed.' if manuscript_guard_enabled else 'No manuscript guard was configured; no manuscript byte-preservation claim is made.'), '',
+             f"The recorded study executed {summary['pipeline_arm_executions']} pipeline arms and retained {audit['complete_measured_pairs']} complete validated measured pairs. Elapsed study time: {summary['elapsed_seconds']/3600:.2f} hours; configured cap: {summary['budget_hours']} hours.", '',
+             'The detailed completion matrix, seed medians, diagnostic baseline checks and limitations are in [the study report](../results/report.md). Pilot values and warmups are retained in the ledger but excluded from these paired summaries.', '',
+             '## Decisions recorded during implementation and execution', '']
+--- canonical/docs/experiment-workflows.md
++++ package/docs/experiment-workflows.md
+@@ -19,9 +19,9 @@
+ 
+ ### Generated corpus scaling and initial-cleanup ablation
+ 
+-    python run_experiments.py study corpus-scaling
++    python run_experiments.py study corpus-scaling --sizes 100,1000
+ 
+-The new study generates 100, 1,000 and 10,000 **source rules per policy** with
++The bundled study defaults to 100 and 1,000 **source rules per policy** with
+ 96 subject values, 96 resource values and five fixed integer levels at every
+ size. It retains distributed background redundancy and adds a terminal-duplicate
+ cluster; subsets and union motifs remain isolated background cases. Each size

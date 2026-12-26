@@ -1,0 +1,34 @@
+{
+  "attributes": [
+    {
+      "id": "role",
+      "side": "user",
+      "kind": "categorical",
+      "domain": [
+        "editor",
+        "viewer",
+        "outsider"
+      ]
+    },
+    {
+      "id": "resource",
+      "side": "object",
+      "kind": "categorical",
+      "domain": [
+        "report",
+        "invoice",
+        "memo"
+      ]
+    },
+    {
+      "id": "action",
+      "side": "action",
+      "kind": "categorical",
+      "domain": [
+        "read",
+        "write"
+      ]
+    }
+  ],
+  "action_id": "action"
+}

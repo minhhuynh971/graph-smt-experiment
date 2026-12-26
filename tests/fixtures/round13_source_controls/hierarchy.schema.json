@@ -1,0 +1,35 @@
+{
+  "attributes": [
+    {
+      "id": "x",
+      "side": "user",
+      "kind": "hierarchical",
+      "domain": [
+        "Faculty",
+        "Science",
+        "Arts",
+        "Other"
+      ],
+      "parents": [
+        [
+          "Science",
+          "Faculty"
+        ],
+        [
+          "Arts",
+          "Faculty"
+        ]
+      ]
+    },
+    {
+      "id": "action",
+      "side": "action",
+      "kind": "categorical",
+      "domain": [
+        "read",
+        "write"
+      ]
+    }
+  ],
+  "action_id": "action"
+}

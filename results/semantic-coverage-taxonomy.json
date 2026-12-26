@@ -1,0 +1,45 @@
+{
+  "expanded_round2": {
+    "abstractions": {
+      "conservative": 27,
+      "exact": 27
+    },
+    "control_interpretation": "Altered fixtures, targeted invariants, and shared-code consistency; not mutation-adequacy evidence.",
+    "executions_per_structural_cell": 1,
+    "families": {
+      "forbidden-transitive": 18,
+      "insert-delete": 18,
+      "protected-state-modification": 18
+    },
+    "interpretation": "Structures vary family-specific bindings, density, abstraction, participants, DNF growth, and false blocking; each structure is executed once and timings are diagnostic.",
+    "semantic_controls": 12,
+    "structure_key": [
+      "family",
+      "policy_size",
+      "guard_density",
+      "abstraction",
+      "participant_count",
+      "dnf_growth",
+      "false_blocked_history_pairs"
+    ],
+    "unique_semantic_structures": 54,
+    "validation_cases": 54
+  },
+  "original_confirmatory": {
+    "families": {
+      "forbidden-transitive": 35,
+      "insert-delete": 30,
+      "protected-state-modification": 30
+    },
+    "interpretation": "Seeds repeat the same family-by-size semantic construction for paired timing and correctness checks.",
+    "performance_repetitions": 95,
+    "structure_key": [
+      "family",
+      "policy_size",
+      "participant_count",
+      "guard_local_loss"
+    ],
+    "unique_semantic_structures": 9
+  },
+  "schema": "semantic-coverage-taxonomy/1.0"
+}

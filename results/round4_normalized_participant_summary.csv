@@ -1,0 +1,10 @@
+family,source_size,repetitions,normalized_occurrences,median_filtered_smt_calls,median_exact_smt_calls,median_exact_over_filtered_time,time_ratio_ci_low,time_ratio_ci_high,median_exact_over_filtered_calls,call_ratio_ci_low,call_ratio_ci_high,participant_mismatches,unknown_or_timeout
+forbidden-transitive,25,10,6.0,1.0,6.0,3.69294558,3.550017358,3.760140223,6.0,6.0,6.0,0,0
+forbidden-transitive,100,10,6.0,1.0,6.0,3.548617859,3.429016253,3.737779619,6.0,6.0,6.0,0,0
+forbidden-transitive,200,10,6.0,1.0,6.0,3.676217669,3.563525085,3.869908042,6.0,6.0,6.0,0,0
+insert-delete,25,10,6.0,1.0,6.0,3.69504086,3.476644806,3.776589558,6.0,6.0,6.0,0,0
+insert-delete,100,10,6.0,1.0,6.0,3.572694595,3.486461476,3.752800541,6.0,6.0,6.0,0,0
+insert-delete,200,10,6.0,1.0,6.0,3.59036029,3.435850099,3.760926525,6.0,6.0,6.0,0,0
+protected-state-modification,25,10,6.0,1.0,6.0,3.68973396,3.584900848,3.721736386,6.0,6.0,6.0,0,0
+protected-state-modification,100,10,6.0,1.0,6.0,3.562015074,3.391770451,3.682641765,6.0,6.0,6.0,0,0
+protected-state-modification,200,10,6.0,1.0,6.0,3.612406469,3.379139652,3.99645524,6.0,6.0,6.0,0,0

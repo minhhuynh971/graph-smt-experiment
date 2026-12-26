@@ -1,0 +1,13 @@
+{
+  "command": "draft_v2_graph_smt/experiments/run_benchmarks.py --data draft_v2_graph_smt/data/generated --warmups 1 --repeats 5 --raw draft_v2_graph_smt/results/scaling_raw.csv --summary draft_v2_graph_smt/results/scaling_summary.csv --metadata draft_v2_graph_smt/results/run_metadata.json",
+  "datasets": 20,
+  "generated_utc": "2026-08-13T05:31:19.397472+00:00",
+  "logical_cpu_count": 12,
+  "machine": "arm64",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "python": "3.14.5",
+  "repeats": 5,
+  "warmups": 1,
+  "z3": "5.0.0"
+}

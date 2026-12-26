@@ -1,0 +1,127 @@
+{
+  "schema": "journal-confirmatory-deviations/1.0",
+  "historic_dataset": "results/journal_confirmatory_raw.csv",
+  "protocol_sha256": "b1740dc722324edcfcc0e80e23ed372536011867dfe9c7dbec2e5e1b50c4eff7",
+  "requirements": [
+    {
+      "id": "P01",
+      "requirement": "Retain the three correctness outcomes and report any nonzero failure individually.",
+      "status": "partial",
+      "evidence": ["results/journal_confirmatory_raw.csv", "results/journal_confirmatory_metadata.json"],
+      "interpretive_impact": "Run-level zero counts are retained, but no query-level failing-case schema was exercised because no failure was observed.",
+      "corrective_action": "Keep the bounded zero-count claim and require identifiers and witnesses in the prospective runner."
+    },
+    {
+      "id": "P02",
+      "requirement": "Report paired total-runtime ratios for graph-filtered versus exact-all analysis.",
+      "status": "satisfied",
+      "evidence": ["results/journal_confirmatory_raw.csv", "results/journal_confirmatory_summary.csv"],
+      "interpretive_impact": "The retained ratio is a pre-normalization participant-analysis contrast, not the participant stage of the complete pipeline.",
+      "corrective_action": "Relabel it as a pre-normalization ablation and run a pipeline-aligned prospective comparison."
+    },
+    {
+      "id": "P03",
+      "requirement": "Report paired participant-call-count ratios with the registered estimator.",
+      "status": "partial",
+      "evidence": ["results/journal_confirmatory_raw.csv"],
+      "interpretive_impact": "Per-run call counts exist, but paired call-count intervals were not promoted.",
+      "corrective_action": "Recompute only descriptive historic counts and preregister intervals for the prospective study."
+    },
+    {
+      "id": "P04",
+      "requirement": "Report paired solver-time ratios with the registered estimator.",
+      "status": "missing",
+      "evidence": [],
+      "interpretive_impact": "Participant-analysis wall time cannot be decomposed into graph, encoding, and solver time after the fact.",
+      "corrective_action": "Do not claim solver-time ratios for the historic study; record query timings prospectively."
+    },
+    {
+      "id": "P05",
+      "requirement": "Use seed-stratified 10000-resample bootstrap intervals with the published seed.",
+      "status": "satisfied",
+      "evidence": ["results/journal_confirmatory_summary.csv", "results/journal_confirmatory_metadata.json"],
+      "interpretive_impact": "The retained intervals apply to the recorded pre-normalization wall-time ratio.",
+      "corrective_action": "Preserve the estimator and qualify the pipeline stage."
+    },
+    {
+      "id": "P06",
+      "requirement": "Retain complete failing-case identifiers and witnesses for correctness outcomes.",
+      "status": "partial",
+      "evidence": ["results/journal_confirmatory_raw.csv"],
+      "interpretive_impact": "The archive records zero aggregate failures but lacks a query-level witness table.",
+      "corrective_action": "Require one query row and optional witness field per occurrence in the prospective runner."
+    },
+    {
+      "id": "P07",
+      "requirement": "Report authorization loss as counts and proportions over the exact finite domain.",
+      "status": "partial",
+      "evidence": ["results/journal_confirmatory_raw.csv", "results/journal_confirmatory_report.md"],
+      "interpretive_impact": "Counts are retained; the raw rows do not retain the denominator needed to independently recompute every proportion.",
+      "corrective_action": "Limit historic reporting to counts and retain denominators prospectively."
+    },
+    {
+      "id": "P08",
+      "requirement": "Apply Holm correction within each family of secondary performance contrasts.",
+      "status": "missing",
+      "evidence": [],
+      "interpretive_impact": "No corrected inferential claim about secondary contrasts is supported.",
+      "corrective_action": "Make no such historic claim and implement the registered correction prospectively."
+    },
+    {
+      "id": "P09",
+      "requirement": "Treat timeout and solver unknown as explicit outcomes.",
+      "status": "partial",
+      "evidence": ["results/journal_confirmatory_raw.csv"],
+      "interpretive_impact": "An aggregate unknown-or-timeout field exists, but query-level status and an enforced wall timeout do not.",
+      "corrective_action": "Describe the historic field as an aggregate status and capture query outcomes prospectively."
+    },
+    {
+      "id": "P10",
+      "requirement": "Pin and record Python, Z3, package versions, hardware, and observable CPU controls.",
+      "status": "partial",
+      "evidence": ["results/journal_confirmatory_metadata.json", "requirements-lock.txt"],
+      "interpretive_impact": "Python, Z3, platform, machine, CPU count, and dependencies are recorded; CPU governor and complete hardware detail are absent.",
+      "corrective_action": "Report only retained environment fields and record observable controls prospectively."
+    },
+    {
+      "id": "P11",
+      "requirement": "Pin and record a memory limit and timeout.",
+      "status": "missing",
+      "evidence": [],
+      "interpretive_impact": "The manuscript cannot state that the historic configurations shared enforceable time and memory limits.",
+      "corrective_action": "Remove that claim and use isolated workers with recorded limits in the prospective study."
+    },
+    {
+      "id": "P12",
+      "requirement": "Retain every query class, occurrence or constraint identifier, status, elapsed time, and witness availability.",
+      "status": "missing",
+      "evidence": [],
+      "interpretive_impact": "The run-level archive cannot support query-level audit or phase decomposition.",
+      "corrective_action": "Do not backfill; add a separate query ledger prospectively."
+    },
+    {
+      "id": "P13",
+      "requirement": "Retain warmups separately and exclude them by rule.",
+      "status": "satisfied",
+      "evidence": ["results/journal_confirmatory_raw.csv"],
+      "interpretive_impact": "Warmup, pilot, and confirmatory phases are distinguishable.",
+      "corrective_action": "Preserve this design."
+    },
+    {
+      "id": "P14",
+      "requirement": "Randomize paired strategy order with a retained seed.",
+      "status": "satisfied",
+      "evidence": ["results/journal_confirmatory_raw.csv", "results/journal_confirmatory_metadata.json"],
+      "interpretive_impact": "Each raw row records strategy order and metadata records the order seed.",
+      "corrective_action": "Preserve this design."
+    },
+    {
+      "id": "P15",
+      "requirement": "Freeze the protocol and hash before the confirmatory run.",
+      "status": "satisfied",
+      "evidence": ["docs/protocols/journal-confirmatory-b1740dc722324edcfcc0e80e23ed372536011867dfe9c7dbec2e5e1b50c4eff7.md", "results/journal_confirmatory_metadata.json"],
+      "interpretive_impact": "The historic metadata path later changed, but the exact byte-identical protocol was recovered from Git history.",
+      "corrective_action": "Retain the digest-named file and the immutable reconciliation record."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "attributes": [
+    {
+      "id": "x",
+      "side": "user",
+      "kind": "categorical",
+      "domain": [
+        "  urn:team:alpha\t\n beta  ",
+        "urn:team:other"
+      ],
+      "datatype": "anyURI"
+    },
+    {
+      "id": "action",
+      "side": "action",
+      "kind": "categorical",
+      "domain": [
+        "read",
+        "write"
+      ]
+    }
+  ],
+  "action_id": "action"
+}

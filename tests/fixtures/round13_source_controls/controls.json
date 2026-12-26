@@ -1,0 +1,1886 @@
+{
+  "provenance": "Expected parsed domains and permitted index tuples are hand-specified independently of source extraction, graph predicates, and SMT formulas. Every unlisted tuple is denied. Indices follow schema attribute/domain order.",
+  "accepted": [
+    {
+      "id": "integer-equal-attribute-first",
+      "xml": "integer-equal-attribute-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "attribute-first equal compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "integer-less-than-attribute-first",
+      "xml": "integer-less-than-attribute-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "attribute-first less-than compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "integer-less-than-or-equal-attribute-first",
+      "xml": "integer-less-than-or-equal-attribute-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "attribute-first less-than-or-equal compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "integer-greater-than-attribute-first",
+      "xml": "integer-greater-than-attribute-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "attribute-first greater-than compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "integer-greater-than-or-equal-attribute-first",
+      "xml": "integer-greater-than-or-equal-attribute-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "attribute-first greater-than-or-equal compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "integer-equal-literal-first",
+      "xml": "integer-equal-literal-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "literal-first equal compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "integer-less-than-literal-first",
+      "xml": "integer-less-than-literal-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "literal-first less-than compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "integer-less-than-or-equal-literal-first",
+      "xml": "integer-less-than-or-equal-literal-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "literal-first less-than-or-equal compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "integer-greater-than-literal-first",
+      "xml": "integer-greater-than-literal-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "literal-first greater-than compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "integer-greater-than-or-equal-literal-first",
+      "xml": "integer-greater-than-or-equal-literal-first.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "literal-first greater-than-or-equal compares against middle literal 0; only read is admitted."
+    },
+    {
+      "id": "double-equal-attribute-first",
+      "xml": "double-equal-attribute-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "attribute-first equal compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "double-less-than-attribute-first",
+      "xml": "double-less-than-attribute-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "attribute-first less-than compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "double-less-than-or-equal-attribute-first",
+      "xml": "double-less-than-or-equal-attribute-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "attribute-first less-than-or-equal compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "double-greater-than-attribute-first",
+      "xml": "double-greater-than-attribute-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "attribute-first greater-than compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "double-greater-than-or-equal-attribute-first",
+      "xml": "double-greater-than-or-equal-attribute-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "attribute-first greater-than-or-equal compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "double-equal-literal-first",
+      "xml": "double-equal-literal-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "literal-first equal compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "double-less-than-literal-first",
+      "xml": "double-less-than-literal-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "literal-first less-than compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "double-less-than-or-equal-literal-first",
+      "xml": "double-less-than-or-equal-literal-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "literal-first less-than-or-equal compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "double-greater-than-literal-first",
+      "xml": "double-greater-than-literal-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "literal-first greater-than compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "double-greater-than-or-equal-literal-first",
+      "xml": "double-greater-than-or-equal-literal-first.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "literal-first greater-than-or-equal compares against middle literal 1; only read is admitted."
+    },
+    {
+      "id": "time-equal-attribute-first",
+      "xml": "time-equal-attribute-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "attribute-first equal compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "time-less-than-attribute-first",
+      "xml": "time-less-than-attribute-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "attribute-first less-than compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "time-less-than-or-equal-attribute-first",
+      "xml": "time-less-than-or-equal-attribute-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "attribute-first less-than-or-equal compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "time-greater-than-attribute-first",
+      "xml": "time-greater-than-attribute-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "attribute-first greater-than compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "time-greater-than-or-equal-attribute-first",
+      "xml": "time-greater-than-or-equal-attribute-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "attribute-first greater-than-or-equal compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "time-equal-literal-first",
+      "xml": "time-equal-literal-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "literal-first equal compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "time-less-than-literal-first",
+      "xml": "time-less-than-literal-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "literal-first less-than compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "time-less-than-or-equal-literal-first",
+      "xml": "time-less-than-or-equal-literal-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "literal-first less-than-or-equal compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "time-greater-than-literal-first",
+      "xml": "time-greater-than-literal-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "literal-first greater-than compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "time-greater-than-or-equal-literal-first",
+      "xml": "time-greater-than-or-equal-literal-first.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "literal-first greater-than-or-equal compares against middle literal 12:00:00; only read is admitted."
+    },
+    {
+      "id": "integer-outside-domain-threshold",
+      "xml": "integer-outside-domain-threshold.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "All -1,0,1 are less than 2."
+    },
+    {
+      "id": "double-outside-domain-threshold",
+      "xml": "double-outside-domain-threshold.xml",
+      "schema": "double.schema.json",
+      "expected_domains": [
+        [
+          "0.5",
+          "1",
+          "2"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "Only 0.5 is less than exactly representable 0.75."
+    },
+    {
+      "id": "time-outside-domain-threshold",
+      "xml": "time-outside-domain-threshold.xml",
+      "schema": "time.schema.json",
+      "expected_domains": [
+        [
+          43199,
+          43200,
+          43201
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "All three whole-second values precede 12:00:02."
+    },
+    {
+      "id": "double-exact-2pow53",
+      "xml": "double-exact-2pow53.xml",
+      "schema": "double-boundary.schema.json",
+      "expected_domains": [
+        [
+          "9007199254740992",
+          "9007199254740994"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "2^53 equals itself and differs from 2^53+2. The rounding neighbor is a rejection case."
+    },
+    {
+      "id": "boolean-false-attribute-first",
+      "xml": "boolean-false-attribute-first.xml",
+      "schema": "boolean.schema.json",
+      "expected_domains": [
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "Exact lexical false denotes Boolean domain index 0."
+    },
+    {
+      "id": "boolean-false-literal-first",
+      "xml": "boolean-false-literal-first.xml",
+      "schema": "boolean.schema.json",
+      "expected_domains": [
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "Exact lexical false denotes Boolean domain index 0."
+    },
+    {
+      "id": "boolean-0-attribute-first",
+      "xml": "boolean-0-attribute-first.xml",
+      "schema": "boolean.schema.json",
+      "expected_domains": [
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "Exact lexical 0 denotes Boolean domain index 0."
+    },
+    {
+      "id": "boolean-0-literal-first",
+      "xml": "boolean-0-literal-first.xml",
+      "schema": "boolean.schema.json",
+      "expected_domains": [
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "Exact lexical 0 denotes Boolean domain index 0."
+    },
+    {
+      "id": "boolean-true-attribute-first",
+      "xml": "boolean-true-attribute-first.xml",
+      "schema": "boolean.schema.json",
+      "expected_domains": [
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "Exact lexical true denotes Boolean domain index 1."
+    },
+    {
+      "id": "boolean-true-literal-first",
+      "xml": "boolean-true-literal-first.xml",
+      "schema": "boolean.schema.json",
+      "expected_domains": [
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "Exact lexical true denotes Boolean domain index 1."
+    },
+    {
+      "id": "boolean-1-attribute-first",
+      "xml": "boolean-1-attribute-first.xml",
+      "schema": "boolean.schema.json",
+      "expected_domains": [
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "Exact lexical 1 denotes Boolean domain index 1."
+    },
+    {
+      "id": "boolean-1-literal-first",
+      "xml": "boolean-1-literal-first.xml",
+      "schema": "boolean.schema.json",
+      "expected_domains": [
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "Exact lexical 1 denotes Boolean domain index 1."
+    },
+    {
+      "id": "boolean-numeric-domain",
+      "xml": "boolean-numeric-domain.xml",
+      "schema": "boolean-numeric.schema.json",
+      "expected_domains": [
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "Schema 0/1 denotes false/true; literal 1 selects true."
+    },
+    {
+      "id": "string-space-attribute-first",
+      "xml": "string-space-attribute-first.xml",
+      "schema": "string.schema.json",
+      "expected_domains": [
+        [
+          " editor ",
+          "editor"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "String whitespace is preserved: the spaced value differs from editor."
+    },
+    {
+      "id": "string-space-literal-first",
+      "xml": "string-space-literal-first.xml",
+      "schema": "string.schema.json",
+      "expected_domains": [
+        [
+          " editor ",
+          "editor"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "String whitespace is preserved: the spaced value differs from editor."
+    },
+    {
+      "id": "uri-collapse-attribute-first",
+      "xml": "uri-collapse-attribute-first.xml",
+      "schema": "uri.schema.json",
+      "expected_domains": [
+        [
+          "urn:team:alpha beta",
+          "urn:team:other"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "XML whitespace collapses to one interior space and trims boundaries in schema and source."
+    },
+    {
+      "id": "uri-collapse-literal-first",
+      "xml": "uri-collapse-literal-first.xml",
+      "schema": "uri.schema.json",
+      "expected_domains": [
+        [
+          "urn:team:alpha beta",
+          "urn:team:other"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "XML whitespace collapses to one interior space and trims boundaries in schema and source."
+    },
+    {
+      "id": "ordinal-less-than-attribute-first",
+      "xml": "ordinal-less-than-attribute-first.xml",
+      "schema": "ordinal.schema.json",
+      "expected_domains": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ]
+      ],
+      "rationale": "Declared ordinal order 1<2<3 agrees with numeric order here; reversing operands selects the other endpoint."
+    },
+    {
+      "id": "ordinal-less-than-literal-first",
+      "xml": "ordinal-less-than-literal-first.xml",
+      "schema": "ordinal.schema.json",
+      "expected_domains": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "Declared ordinal order 1<2<3 agrees with numeric order here; reversing operands selects the other endpoint."
+    },
+    {
+      "id": "hierarchy-attribute-first",
+      "xml": "hierarchy-attribute-first.xml",
+      "schema": "hierarchy.schema.json",
+      "expected_domains": [
+        [
+          "Faculty",
+          "Science",
+          "Arts",
+          "Other"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "Artifact subtree membership includes Faculty, Science, Arts and excludes Other."
+    },
+    {
+      "id": "hierarchy-literal-first",
+      "xml": "hierarchy-literal-first.xml",
+      "schema": "hierarchy.schema.json",
+      "expected_domains": [
+        [
+          "Faculty",
+          "Science",
+          "Arts",
+          "Other"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "rationale": "Artifact subtree membership includes Faculty, Science, Arts and excludes Other."
+    },
+    {
+      "id": "nested-boolean",
+      "xml": "nested-boolean.xml",
+      "schema": "nested.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "rationale": "Only (-1,true,read) and (1,false,read) satisfy the nested conjunction/disjunction."
+    },
+    {
+      "id": "inherited-targets",
+      "xml": "inherited-targets.xml",
+      "schema": "inheritance.schema.json",
+      "expected_domains": [
+        [
+          "editor",
+          "viewer"
+        ],
+        [
+          "report",
+          "invoice"
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "rationale": "Root editor AND middle 1<=x AND leaf report AND rule read AND (x=1 OR x=2)."
+    },
+    {
+      "id": "target-cartesian-alternatives",
+      "xml": "target-cartesian-alternatives.xml",
+      "schema": "target-alternatives.schema.json",
+      "expected_domains": [
+        [
+          "editor",
+          "viewer",
+          "outsider"
+        ],
+        [
+          "report",
+          "invoice",
+          "memo"
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "rationale": "Two AnyOf containers conjunct their alternatives: role editor/viewer AND resource report/invoice AND read; outsiders and memo are excluded."
+    },
+    {
+      "id": "action-alternative-branches",
+      "xml": "action-alternative-branches.xml",
+      "schema": "action-alternatives.schema.json",
+      "expected_domains": [
+        [
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rationale": "x=1 permits both explicitly listed actions; x=0 permits neither."
+    },
+    {
+      "id": "duplicate-identities",
+      "xml": "duplicate-identities.xml",
+      "schema": "duplicate.schema.json",
+      "expected_domains": [
+        [
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "Three semantically identical rules retain identity, including repeated RuleId under different policy paths.",
+      "expected_source_identities": [
+        [
+          "duplicate-root",
+          "first",
+          "same"
+        ],
+        [
+          "duplicate-root",
+          "first",
+          "other"
+        ],
+        [
+          "duplicate-root",
+          "second",
+          "same"
+        ]
+      ],
+      "expected_applicable_occurrences": 3
+    },
+    {
+      "id": "combining-3.0-permit-overrides",
+      "xml": "combining-3.0-permit-overrides.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "Total Permit-only rules reduce this exact rule/policy algorithm to matching-request disjunction."
+    },
+    {
+      "id": "combining-3.0-ordered-permit-overrides",
+      "xml": "combining-3.0-ordered-permit-overrides.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "Total Permit-only rules reduce this exact rule/policy algorithm to matching-request disjunction."
+    },
+    {
+      "id": "combining-3.0-deny-unless-permit",
+      "xml": "combining-3.0-deny-unless-permit.xml",
+      "schema": "integer.schema.json",
+      "expected_domains": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          "read",
+          "write"
+        ]
+      ],
+      "permit_indices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "rationale": "Total Permit-only rules reduce this exact rule/policy algorithm to matching-request disjunction."
+    }
+  ],
+  "rejected_xml": [
+    {
+      "id": "time-literal-0",
+      "xml": "reject-time-literal-0.xml",
+      "schema": "time.schema.json",
+      "reason": "Unsupported time literal '12:00:00.1' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "time-literal-1",
+      "xml": "reject-time-literal-1.xml",
+      "schema": "time.schema.json",
+      "reason": "Unsupported time literal '12:00:00.9' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "time-literal-2",
+      "xml": "reject-time-literal-2.xml",
+      "schema": "time.schema.json",
+      "reason": "Unsupported time literal '12:00:00Z' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "time-literal-3",
+      "xml": "reject-time-literal-3.xml",
+      "schema": "time.schema.json",
+      "reason": "Unsupported time literal '12:00:00+07:00' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "time-literal-4",
+      "xml": "reject-time-literal-4.xml",
+      "schema": "time.schema.json",
+      "reason": "Unsupported time literal '24:00:00' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "time-literal-5",
+      "xml": "reject-time-literal-5.xml",
+      "schema": "time.schema.json",
+      "reason": "Unsupported time literal '12:00:60' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "double-literal-0",
+      "xml": "reject-double-literal-0.xml",
+      "schema": "double.schema.json",
+      "reason": "Unsupported double literal '9007199254740993' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "double-literal-1",
+      "xml": "reject-double-literal-1.xml",
+      "schema": "double.schema.json",
+      "reason": "Unsupported double literal '0.1' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "double-literal-2",
+      "xml": "reject-double-literal-2.xml",
+      "schema": "double.schema.json",
+      "reason": "Unsupported double literal 'NaN' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "double-literal-3",
+      "xml": "reject-double-literal-3.xml",
+      "schema": "double.schema.json",
+      "reason": "Unsupported double literal 'INF' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "double-literal-4",
+      "xml": "reject-double-literal-4.xml",
+      "schema": "double.schema.json",
+      "reason": "Unsupported double literal '-INF' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "double-literal-5",
+      "xml": "reject-double-literal-5.xml",
+      "schema": "double.schema.json",
+      "reason": "Unsupported double literal '1e9999' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "double-literal-6",
+      "xml": "reject-double-literal-6.xml",
+      "schema": "double.schema.json",
+      "reason": "Unsupported double literal '1e-9999' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "boolean-literal-0",
+      "xml": "reject-boolean-literal-0.xml",
+      "schema": "boolean.schema.json",
+      "reason": "Unsupported boolean literal 'TRUE' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "boolean-literal-1",
+      "xml": "reject-boolean-literal-1.xml",
+      "schema": "boolean.schema.json",
+      "reason": "Unsupported boolean literal 'False' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "boolean-literal-2",
+      "xml": "reject-boolean-literal-2.xml",
+      "schema": "boolean.schema.json",
+      "reason": "Unsupported boolean literal 'yes' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "boolean-literal-3",
+      "xml": "reject-boolean-literal-3.xml",
+      "schema": "boolean.schema.json",
+      "reason": "Unsupported boolean literal '2' must be rejected, including outside the finite domain."
+    },
+    {
+      "id": "algorithm-0",
+      "xml": "reject-algorithm-0.xml",
+      "schema": "integer.schema.json",
+      "reason": "An exact admitted combining ID is required in the correct rule family."
+    },
+    {
+      "id": "algorithm-1",
+      "xml": "reject-algorithm-1.xml",
+      "schema": "integer.schema.json",
+      "reason": "An exact admitted combining ID is required in the correct rule family."
+    },
+    {
+      "id": "algorithm-2",
+      "xml": "reject-algorithm-2.xml",
+      "schema": "integer.schema.json",
+      "reason": "An exact admitted combining ID is required in the correct rule family."
+    },
+    {
+      "id": "algorithm-3",
+      "xml": "reject-algorithm-3.xml",
+      "schema": "integer.schema.json",
+      "reason": "An exact admitted combining ID is required in the correct rule family."
+    },
+    {
+      "id": "algorithm-4",
+      "xml": "reject-algorithm-4.xml",
+      "schema": "integer.schema.json",
+      "reason": "An exact admitted combining ID is required in the correct rule family."
+    },
+    {
+      "id": "category-cross-side",
+      "xml": "reject-category-cross-side.xml",
+      "schema": "integer.schema.json",
+      "reason": "Same AttributeId in another category must not collapse to the user attribute."
+    },
+    {
+      "id": "category-spoof",
+      "xml": "reject-category-spoof.xml",
+      "schema": "integer.schema.json",
+      "reason": "Substring category is not an identity contract."
+    },
+    {
+      "id": "category-case",
+      "xml": "reject-category-case.xml",
+      "schema": "integer.schema.json",
+      "reason": "Category is case-sensitive."
+    },
+    {
+      "id": "issuer",
+      "xml": "reject-issuer.xml",
+      "schema": "integer.schema.json",
+      "reason": "Issuer-qualified identity is outside the profile."
+    },
+    {
+      "id": "issuer-empty",
+      "xml": "reject-issuer-empty.xml",
+      "schema": "integer.schema.json",
+      "reason": "Any Issuer attribute is outside the no-Issuer grammar."
+    },
+    {
+      "id": "missing-category",
+      "xml": "reject-missing-category.xml",
+      "schema": "integer.schema.json",
+      "reason": "Category is required."
+    },
+    {
+      "id": "missing-effect",
+      "xml": "reject-missing-effect.xml",
+      "schema": "integer.schema.json",
+      "reason": "Missing Effect is not an implicit Permit."
+    },
+    {
+      "id": "lowercase-effect",
+      "xml": "reject-lowercase-effect.xml",
+      "schema": "integer.schema.json",
+      "reason": "Effect spelling is exact."
+    },
+    {
+      "id": "deny",
+      "xml": "reject-deny.xml",
+      "schema": "integer.schema.json",
+      "reason": "Deny is outside this profile."
+    },
+    {
+      "id": "missing-policy-id",
+      "xml": "reject-missing-policy-id.xml",
+      "schema": "integer.schema.json",
+      "reason": "PolicyId is required."
+    },
+    {
+      "id": "missing-rule-id",
+      "xml": "reject-missing-rule-id.xml",
+      "schema": "integer.schema.json",
+      "reason": "RuleId is required."
+    },
+    {
+      "id": "missing-policy-target",
+      "xml": "reject-missing-policy-target.xml",
+      "schema": "integer.schema.json",
+      "reason": "Every Policy requires Target."
+    },
+    {
+      "id": "duplicate-policy-target",
+      "xml": "reject-duplicate-policy-target.xml",
+      "schema": "integer.schema.json",
+      "reason": "Duplicate Policy Targets are rejected."
+    },
+    {
+      "id": "duplicate-rule-target",
+      "xml": "reject-duplicate-rule-target.xml",
+      "schema": "integer.schema.json",
+      "reason": "Duplicate Rule Targets are rejected."
+    },
+    {
+      "id": "duplicate-condition",
+      "xml": "reject-duplicate-condition.xml",
+      "schema": "integer.schema.json",
+      "reason": "Duplicate Conditions are rejected."
+    },
+    {
+      "id": "namespace",
+      "xml": "reject-namespace.xml",
+      "schema": "integer.schema.json",
+      "reason": "Namespace must match exactly."
+    },
+    {
+      "id": "tag-case",
+      "xml": "reject-tag-case.xml",
+      "schema": "integer.schema.json",
+      "reason": "Tags are case-sensitive."
+    },
+    {
+      "id": "attribute-case",
+      "xml": "reject-attribute-case.xml",
+      "schema": "integer.schema.json",
+      "reason": "Attributes are case-sensitive."
+    },
+    {
+      "id": "unknown-attribute",
+      "xml": "reject-unknown-attribute.xml",
+      "schema": "integer.schema.json",
+      "reason": "Unexpected attributes are rejected."
+    },
+    {
+      "id": "root-rule",
+      "xml": "reject-root-rule.xml",
+      "schema": "integer.schema.json",
+      "reason": "Root must be Policy or PolicySet."
+    },
+    {
+      "id": "root-wrapper",
+      "xml": "reject-root-wrapper.xml",
+      "schema": "integer.schema.json",
+      "reason": "Wrapper is not an accepted root."
+    },
+    {
+      "id": "policy-child-policy",
+      "xml": "reject-policy-child-policy.xml",
+      "schema": "integer.schema.json",
+      "reason": "Policy cannot contain Policy."
+    },
+    {
+      "id": "function-spoof",
+      "xml": "reject-function-spoof.xml",
+      "schema": "integer.schema.json",
+      "reason": "Predicate functions require exact IDs."
+    },
+    {
+      "id": "extraction-spoof",
+      "xml": "reject-extraction-spoof.xml",
+      "schema": "integer.schema.json",
+      "reason": "Extraction functions require exact IDs."
+    },
+    {
+      "id": "datatype-mismatch",
+      "xml": "reject-datatype-mismatch.xml",
+      "schema": "integer.schema.json",
+      "reason": "Datatype must match schema."
+    },
+    {
+      "id": "must-be-present-invalid",
+      "xml": "reject-must-be-present-invalid.xml",
+      "schema": "integer.schema.json",
+      "reason": "MustBePresent follows exact Boolean lexical forms."
+    },
+    {
+      "id": "match-swapped-operands",
+      "xml": "reject-match-swapped-operands.xml",
+      "schema": "integer.schema.json",
+      "reason": "Match requires literal followed by designator."
+    },
+    {
+      "id": "combining-1.0-ordered-permit-overrides",
+      "xml": "combining-1.0-ordered-permit-overrides.xml",
+      "schema": "integer.schema.json",
+      "rationale": "The 1.0 ordered-permit-overrides identifier is nonstandard (OASIS XACML 3.0 Appendix C.13 uses the older 1.1 ID); the closed standard whitelist rejects it."
+    }
+  ],
+  "rejected_schema": [
+    {
+      "id": "time-domain-0",
+      "schema": "reject-time-domain-0.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "time-domain-1",
+      "schema": "reject-time-domain-1.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "time-domain-2",
+      "schema": "reject-time-domain-2.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "double-domain-0",
+      "schema": "reject-double-domain-0.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "double-domain-1",
+      "schema": "reject-double-domain-1.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "double-domain-2",
+      "schema": "reject-double-domain-2.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "double-domain-3",
+      "schema": "reject-double-domain-3.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "boolean-domain-0",
+      "schema": "reject-boolean-domain-0.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "boolean-domain-1",
+      "schema": "reject-boolean-domain-1.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "boolean-domain-2",
+      "schema": "reject-boolean-domain-2.schema.json",
+      "reason": "Domain values must follow the same exact datatype lexical profile."
+    },
+    {
+      "id": "time-missing-timezone",
+      "schema": "reject-time-missing-timezone.schema.json",
+      "reason": "TIME requires a common fixed timezone."
+    },
+    {
+      "id": "timezone-Z",
+      "schema": "reject-timezone-Z.schema.json",
+      "reason": "Fixed timezone must be canonical +/-HH:MM; negative zero and Z are excluded."
+    },
+    {
+      "id": "timezone-plus700",
+      "schema": "reject-timezone-plus700.schema.json",
+      "reason": "Fixed timezone must be canonical +/-HH:MM; negative zero and Z are excluded."
+    },
+    {
+      "id": "timezone-plus1401",
+      "schema": "reject-timezone-plus1401.schema.json",
+      "reason": "Fixed timezone must be canonical +/-HH:MM; negative zero and Z are excluded."
+    },
+    {
+      "id": "timezone-plus1500",
+      "schema": "reject-timezone-plus1500.schema.json",
+      "reason": "Fixed timezone must be canonical +/-HH:MM; negative zero and Z are excluded."
+    },
+    {
+      "id": "timezone-minus0000",
+      "schema": "reject-timezone-minus0000.schema.json",
+      "reason": "Fixed timezone must be canonical +/-HH:MM; negative zero and Z are excluded."
+    },
+    {
+      "id": "uri-collapsed-duplicates",
+      "schema": "reject-uri-collapsed-duplicates.schema.json",
+      "reason": "Equivalent collapsed URI spellings cannot create two domain identities."
+    }
+  ]
+}

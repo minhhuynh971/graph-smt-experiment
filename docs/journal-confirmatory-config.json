@@ -1,0 +1,8 @@
+{
+  "schema": "journal-confirmatory-config/1.0",
+  "protocol_path": "docs/protocols/journal-confirmatory-b1740dc722324edcfcc0e80e23ed372536011867dfe9c7dbec2e5e1b50c4eff7.md",
+  "protocol_sha256": "b1740dc722324edcfcc0e80e23ed372536011867dfe9c7dbec2e5e1b50c4eff7",
+  "historic_source_commit": "be581d576f9cccf3ffd18f46e1721cc55b56ac65",
+  "sizes": [25, 100, 200],
+  "pilot_seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}

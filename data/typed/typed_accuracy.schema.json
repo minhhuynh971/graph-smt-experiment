@@ -1,0 +1,16 @@
+{
+  "action_id": "action",
+  "attributes": [
+    {"id": "role", "side": "user", "kind": "categorical", "domain": ["eng", "mgr"]},
+    {"id": "clearance", "side": "user", "kind": "integer", "domain": [0, 1, 2, 3, 4]},
+    {
+      "id": "group",
+      "side": "user",
+      "kind": "hierarchical",
+      "domain": ["Staff", "Faculty", "Professor"],
+      "parents": [["Faculty", "Staff"], ["Professor", "Faculty"]]
+    },
+    {"id": "resource", "side": "object", "kind": "categorical", "domain": ["paper", "review"]},
+    {"id": "action", "side": "action", "kind": "categorical", "domain": ["read", "write", "create", "delete"]}
+  ]
+}

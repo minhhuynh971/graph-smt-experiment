@@ -1,0 +1,14 @@
+{
+  "schema": "round4-normalized-participant-config/1.0",
+  "protocol_path": "docs/protocols/round4-normalized-participant-f1014b5c3b4772b26b21203efbba6cb5b414ab5719ddb2e02e72fb12fc97ebdb.md",
+  "protocol_sha256": "f1014b5c3b4772b26b21203efbba6cb5b414ab5719ddb2e02e72fb12fc97ebdb",
+  "sizes": [25, 100, 200],
+  "warmup_seed": -1,
+  "confirmatory_seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009],
+  "order_seed": 20261029,
+  "bootstrap_seed": 20261030,
+  "bootstrap_resamples": 10000,
+  "query_timeout_ms": 10000,
+  "wall_timeout": "unsupported",
+  "memory_limit": "unsupported"
+}

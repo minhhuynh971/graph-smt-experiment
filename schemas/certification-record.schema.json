@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/abac-filter-verify/certification-record.schema.json",
+  "title": "Integrated ABAC repair certification record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "policy_hash",
+    "schema_hash",
+    "encoder_hash",
+    "monitor_domain_hash",
+    "formula_hashes",
+    "rewrite_hash",
+    "reachability_hash",
+    "template_id",
+    "participant_ids",
+    "residual_witness",
+    "detail"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "CERTIFIED_SAFE",
+        "CERTIFIED_SAFE_PARTIAL_NORMALIZATION",
+        "UNSAFE",
+        "PARTICIPANT_INCONCLUSIVE",
+        "REWRITE_INCONCLUSIVE",
+        "SOLVER_INCONCLUSIVE",
+        "TIMED_OUT",
+        "RESOURCE_EXHAUSTED",
+        "ENCODING_ERROR",
+        "INTERNAL_ANALYSIS_FAILURE"
+      ]
+    },
+    "policy_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "schema_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "encoder_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "monitor_domain_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "formula_hashes": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {"type": "string", "minLength": 1},
+          {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        ],
+        "items": false
+      }
+    },
+    "rewrite_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reachability_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "template_id": {"type": "string", "minLength": 1},
+    "participant_ids": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "residual_witness": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "prefixItems": [{"type": "string"}, {"type": "string"}],
+          "items": false
+        }
+      }
+    },
+    "detail": {"type": "string"}
+  }
+}

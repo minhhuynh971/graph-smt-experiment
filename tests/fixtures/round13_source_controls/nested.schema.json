@@ -1,0 +1,33 @@
+{
+  "attributes": [
+    {
+      "id": "x",
+      "side": "user",
+      "kind": "integer",
+      "domain": [
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "flag",
+      "side": "environment",
+      "kind": "boolean",
+      "domain": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "id": "action",
+      "side": "action",
+      "kind": "categorical",
+      "domain": [
+        "read",
+        "write"
+      ]
+    }
+  ],
+  "action_id": "action"
+}

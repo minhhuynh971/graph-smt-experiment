@@ -1,0 +1,19 @@
+[project]
+name = "abac-filter-verify"
+version = "0.3.0"
+description = "Typed graph filtering, SMT verification, and finite-state repair for permit-only ABAC"
+requires-python = ">=3.11"
+dependencies = ["defusedxml==0.7.1", "z3-solver==5.0.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,161 @@
+{
+  "action_id": "urn:oasis:names:tc:xacml:1.0:action:action-id",
+  "attributes": [
+    {
+      "domain": [
+        "true",
+        "__OTHER__"
+      ],
+      "id": "hasSubmittedReviewForResPaper",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "true",
+        "false",
+        "__OTHER__"
+      ],
+      "id": "isConflicted",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "true",
+        "__OTHER__"
+      ],
+      "id": "isEq-meetingPaper-resId",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "true",
+        "__OTHER__"
+      ],
+      "id": "isEq-subjUserId-resUserId",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "true",
+        "__OTHER__"
+      ],
+      "id": "isMeeting",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "false",
+        "__OTHER__"
+      ],
+      "id": "isPending",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "true",
+        "__OTHER__"
+      ],
+      "id": "isReviewContentInPlace",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "true",
+        "__OTHER__"
+      ],
+      "id": "isSeeUnassignedAllowed",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "true",
+        "__OTHER__"
+      ],
+      "id": "isSubjectsMeeting",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "discussion",
+        "__OTHER__"
+      ],
+      "id": "phase",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "admin",
+        "pc-chair",
+        "pc-member",
+        "subreviewer",
+        "__OTHER__"
+      ],
+      "id": "role",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "true",
+        "__OTHER__"
+      ],
+      "id": "subjReviewsThisResPaper",
+      "kind": "categorical",
+      "side": "user"
+    },
+    {
+      "domain": [
+        "read",
+        "write",
+        "create",
+        "delete"
+      ],
+      "id": "urn:oasis:names:tc:xacml:1.0:action:action-id",
+      "kind": "categorical",
+      "side": "action"
+    },
+    {
+      "domain": [
+        "conference_rc",
+        "conferenceInfo_rc",
+        "pcMember_rc",
+        "pcMember-assignments_rc",
+        "pcMember-conflicts_rc",
+        "pcMember-assignmentCount_rc",
+        "pcMember-info_rc",
+        "pcMember-info-password_rc",
+        "pcMember-info-isChairFlag_rc",
+        "paper_rc",
+        "paper-submission-info_rc",
+        "paper-submission_rc",
+        "paper-submission-file_rc",
+        "paper-decision_rc",
+        "paper-conflicts_rc",
+        "paper-assignments_rc",
+        "paper-review_rc",
+        "paper-review-info_rc",
+        "paper-review-content_rc",
+        "paper-review-info-submissionStatus_rc",
+        "paper-review-content-rating_rc",
+        "paper-review-content-commentsAll_rc",
+        "paper-review-content-commentsPc_rc",
+        "paper-review-info-reviewer_rc",
+        "isMeetingFlag_rc",
+        "__OTHER__"
+      ],
+      "id": "urn:oasis:names:tc:xacml:1.0:resource:resource-id",
+      "kind": "categorical",
+      "side": "object"
+    }
+  ]
+}

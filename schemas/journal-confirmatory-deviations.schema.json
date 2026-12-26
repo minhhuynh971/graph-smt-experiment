@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/journal/journal-confirmatory-deviations.schema.json",
+  "type": "object",
+  "required": ["schema", "historic_dataset", "protocol_sha256", "requirements"],
+  "properties": {
+    "schema": {"const": "journal-confirmatory-deviations/1.0"},
+    "historic_dataset": {"type": "string"},
+    "protocol_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "requirements": {
+      "type": "array",
+      "minItems": 15,
+      "items": {
+        "type": "object",
+        "required": ["id", "requirement", "status", "evidence", "interpretive_impact", "corrective_action"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^P[0-9]{2}$"},
+          "requirement": {"type": "string", "minLength": 1},
+          "status": {"enum": ["satisfied", "partial", "missing", "not-applicable"]},
+          "evidence": {"type": "array", "items": {"type": "string"}},
+          "interpretive_impact": {"type": "string", "minLength": 1},
+          "corrective_action": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

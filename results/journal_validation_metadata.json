@@ -1,0 +1,27 @@
+{
+  "harness": "journal integrated validation",
+  "scope": "correctness and instrumentation; not confirmatory paper results",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "z3": "5.0.0",
+  "sizes": [
+    10,
+    25,
+    50,
+    100,
+    200
+  ],
+  "families": [
+    "insert-delete",
+    "forbidden-transitive",
+    "protected-state-modification"
+  ],
+  "rows": 15,
+  "invariants": {
+    "participant_sets_equal": true,
+    "no_loss_outside_guard": true,
+    "repair_monotonic": true,
+    "normalization_equivalent": true,
+    "all_certified_safe": true
+  }
+}

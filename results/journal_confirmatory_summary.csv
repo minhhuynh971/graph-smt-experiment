@@ -1,0 +1,10 @@
+family,policy_size,repetitions,precision_limited,participant_false_rejections,residual_witnesses,loss_outside_guard,unknown_or_timeout,filtered_smt_calls,exact_smt_calls,calls_avoided,runtime_ratio_median,runtime_ratio_ci_low,runtime_ratio_ci_high,filtered_ms_median,exact_ms_median,incremental_ms_median,pipeline_ms_median,guard_local_loss,whole_rule_loss,whole_rule_must_allow_failures,initial_occurrences,after_initial_normalization,after_repair,final_occurrences,generated_occurrences,no_normalization_after_repair,no_normalization_generated,final_only_occurrences,certificate_status
+forbidden-transitive,25,10,False,0,0,0,0,1,25,24,11.405715,11.101869,12.137043,1.435249,16.385578,2.418261,19.31969,1,2,1,25,6,6,6,1,25,1,6,CERTIFIED_SAFE
+forbidden-transitive,100,15,False,0,0,0,0,1,100,99,42.658192,40.265606,44.696013,1.497908,61.452937,6.282372,135.530498,1,2,1,100,6,6,6,1,100,1,6,CERTIFIED_SAFE
+forbidden-transitive,200,10,False,0,0,0,0,1,200,199,78.572093,74.670919,81.647634,1.585265,123.793198,11.31577,470.972456,1,2,1,200,6,6,6,1,200,1,6,CERTIFIED_SAFE
+insert-delete,25,10,False,0,0,0,0,1,25,24,12.32499,11.306881,12.647511,1.323244,16.396069,2.357029,18.909173,1,2,1,25,6,6,6,1,25,1,6,CERTIFIED_SAFE
+insert-delete,100,10,False,0,0,0,0,1,100,99,41.895733,40.434961,44.167056,1.485034,62.331119,6.355192,138.401608,1,2,1,100,6,6,6,1,100,1,6,CERTIFIED_SAFE
+insert-delete,200,10,False,0,0,0,0,1,200,199,76.681264,71.72779,86.106083,1.692547,128.06037,11.861021,492.988719,1,2,1,200,6,6,6,1,200,1,6,CERTIFIED_SAFE
+protected-state-modification,25,10,False,0,0,0,0,1,25,24,12.274071,11.378988,12.540281,1.322348,16.302538,2.400224,18.570447,1,2,1,25,6,6,6,1,25,1,6,CERTIFIED_SAFE
+protected-state-modification,100,10,False,0,0,0,0,1,100,99,41.732311,38.448544,43.554595,1.473376,61.886725,6.350389,135.105089,1,2,1,100,6,6,6,1,100,1,6,CERTIFIED_SAFE
+protected-state-modification,200,10,False,0,0,0,0,1,200,199,74.224504,72.408033,78.375348,1.704613,125.501246,11.521643,473.088393,1,2,1,200,6,6,6,1,200,1,6,CERTIFIED_SAFE

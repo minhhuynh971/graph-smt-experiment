@@ -1,0 +1,183 @@
+{
+  "schema": "evidence-package-traceability/1.0",
+  "scope": "Promoted journal empirical packages",
+  "location_rule": "A promoted field is attributed to a raw row only when it occurs in that CSV header; stable study context may reside in a named protocol, configuration, runner, generator, metadata record, query ledger, or aggregate report.",
+  "packages": [
+    {
+      "id": "round2-structural-validation",
+      "raw_artifacts": [
+        "results/round2_validation_raw.csv",
+        "results/round2_control_ledger.csv"
+      ],
+      "raw_fields": [
+        "family",
+        "policy_size",
+        "guard_density",
+        "abstraction",
+        "seed",
+        "original_occurrences",
+        "post_normalization_occurrences",
+        "participant_sets_equal",
+        "graph_rejected",
+        "generated_occurrences",
+        "certificate_status",
+        "protocol_sha256",
+        "config_sha256"
+      ],
+      "associated_artifacts": {
+        "protocol_and_configuration": [
+          "docs/empirical-protocol.md",
+          "docs/round2-study-config.json"
+        ],
+        "runner_and_construction": [
+          "experiments/run_round2_validation.py",
+          "src/abac_filter_verify/schema.py",
+          "src/abac_filter_verify/monitor.py",
+          "src/abac_filter_verify/pipeline.py"
+        ],
+        "metadata_and_derived_records": [
+          "results/round2_validation_metadata.json",
+          "results/round2_validation_report.md",
+          "results/semantic-coverage-taxonomy.json"
+        ]
+      },
+      "package_level_fields": {
+        "attribute_domains_and_permission_groups": "scenario construction in experiments/run_round2_validation.py and typed schema definitions",
+        "monitor_states_and_constraints": "family-specific SafetyTemplate construction in experiments/run_round2_validation.py and monitor compiler definitions",
+        "ground_truth": "direct finite evaluator, exact-all participant comparison, semantic controls, and report",
+        "execution_protocol": "one execution per structural cell; fixed original-filtered, normalized-filtered, normalized-exact diagnostic sequence; no warmup or randomized trial order"
+      }
+    },
+    {
+      "id": "round4-post-normalization-participant",
+      "raw_artifacts": [
+        "results/round4_normalized_participant_runs.csv",
+        "results/round4_normalized_participant_queries.csv"
+      ],
+      "raw_fields": [
+        "phase",
+        "family",
+        "source_size",
+        "seed",
+        "strategy_order",
+        "source_occurrences",
+        "normalized_occurrences",
+        "participant_sets_equal",
+        "filtered_smt_calls",
+        "exact_smt_calls",
+        "source_policy_hash",
+        "normalized_policy_hash",
+        "schema_hash",
+        "guard_hash"
+      ],
+      "associated_artifacts": {
+        "protocol_and_configuration": [
+          "docs/protocols/round4-normalized-participant-f1014b5c3b4772b26b21203efbba6cb5b414ab5719ddb2e02e72fb12fc97ebdb.md",
+          "docs/round4-normalized-participant-config.json"
+        ],
+        "runner_and_construction": [
+          "experiments/run_round4_normalized_participant.py",
+          "src/abac_filter_verify/schema.py",
+          "src/abac_filter_verify/monitor.py",
+          "src/abac_filter_verify/pipeline.py"
+        ],
+        "metadata_and_derived_records": [
+          "results/round4_normalized_participant_metadata.json",
+          "results/round4_normalized_participant_summary.csv",
+          "results/round4_normalized_participant_report.md"
+        ]
+      },
+      "package_level_fields": {
+        "attribute_domains_permission_groups_and_templates": "scenario construction and monitor compilation in the runner and source modules",
+        "ground_truth": "paired filtered, exact-all, and exact-incremental participant sets with query-level outcomes",
+        "execution_protocol": "one warmup plus ten fixed confirmatory seeds per cell; three paired strategy orders randomized by the retained order seed"
+      }
+    },
+    {
+      "id": "historic-pre-normalization-participant",
+      "raw_artifacts": [
+        "results/journal_confirmatory_raw.csv"
+      ],
+      "raw_fields": [
+        "phase",
+        "family",
+        "policy_size",
+        "seed",
+        "strategy_order",
+        "policy_hash",
+        "schema_hash",
+        "participant_sets_equal",
+        "filtered_smt_calls",
+        "exact_smt_calls",
+        "guard_local_certificate",
+        "unknown_or_timeout"
+      ],
+      "associated_artifacts": {
+        "protocol_and_configuration": [
+          "docs/protocols/journal-confirmatory-b1740dc722324edcfcc0e80e23ed372536011867dfe9c7dbec2e5e1b50c4eff7.md",
+          "docs/journal-confirmatory-config.json",
+          "docs/protocols/journal-confirmatory-historic-reconciliation.json",
+          "docs/journal-confirmatory-deviations.json"
+        ],
+        "runner_and_construction": [
+          "experiments/run_journal_confirmatory.py",
+          "src/abac_filter_verify/schema.py",
+          "src/abac_filter_verify/monitor.py",
+          "src/abac_filter_verify/pipeline.py"
+        ],
+        "metadata_and_derived_records": [
+          "results/journal_confirmatory_metadata.json",
+          "results/journal_confirmatory_summary.csv",
+          "results/journal_confirmatory_report.md"
+        ]
+      },
+      "package_level_fields": {
+        "attribute_domains_permission_groups_and_templates": "scenario construction and monitor compilation in the runner and source modules",
+        "ground_truth": "paired filtered and exact-all participant sets plus finite safety and authorization-loss checks",
+        "execution_protocol": "one warmup, ten pilot seeds, adaptive confirmatory repetitions, and randomized paired-strategy order under the recovered frozen protocol"
+      }
+    },
+    {
+      "id": "integrated-journal-validation",
+      "raw_artifacts": [
+        "results/journal_validation_raw.csv"
+      ],
+      "raw_fields": [
+        "family",
+        "policy_size",
+        "graph_rejected",
+        "filtered_possible",
+        "exact_possible",
+        "participant_sets_equal",
+        "rewrite_count",
+        "authorization_loss",
+        "certificate_status",
+        "policy_hash",
+        "schema_hash",
+        "template_id"
+      ],
+      "associated_artifacts": {
+        "protocol_and_field_definitions": [
+          "docs/result-fields.md",
+          "docs/empirical-protocol.md"
+        ],
+        "runner_and_construction": [
+          "experiments/run_journal_validation.py",
+          "src/abac_filter_verify/schema.py",
+          "src/abac_filter_verify/monitor.py",
+          "src/abac_filter_verify/pipeline.py"
+        ],
+        "metadata_and_derived_records": [
+          "results/journal_validation_metadata.json",
+          "results/journal_table_values.json",
+          "docs/journal-evidence-obligation-map.csv"
+        ]
+      },
+      "package_level_fields": {
+        "attribute_domains_permission_groups_and_templates": "scenario construction and typed schema/monitor definitions",
+        "constraint_and_ground_truth_construction": "runner, complete finite policy-monitor reachability, and exact participant comparison",
+        "measurement_boundary": "correctness and instrumentation harness; timing is not the manuscript confirmatory experiment"
+      }
+    }
+  ]
+}

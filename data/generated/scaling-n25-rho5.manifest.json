@@ -1,0 +1,25 @@
+{
+  "N": 25,
+  "canonical_removal_indices": [
+    24
+  ],
+  "dataset_id": "scaling-n25-rho5",
+  "duplicate_groups": [
+    [
+      0,
+      24
+    ]
+  ],
+  "duplicate_of": {
+    "24": 0
+  },
+  "generator_version": "2",
+  "independent_redundant_indices": [
+    0,
+    24
+  ],
+  "planted_duplicate_count": 1,
+  "policy_sha256": "3bf857c224f96d64c3322321a2101c928ebf3cf2966c502dd3954103bc4d2c96",
+  "rho_requested": 0.05,
+  "unique_count": 24
+}

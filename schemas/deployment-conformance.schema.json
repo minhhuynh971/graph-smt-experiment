@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/journal/deployment-conformance.schema.json",
+  "type": "object",
+  "required": ["schema", "scope", "capabilities"],
+  "properties": {
+    "schema": {"const": "deployment-conformance/1.0"},
+    "scope": {"type": "string"},
+    "capabilities": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence", "claim_boundary"],
+        "properties": {
+          "id": {"type": "string"},
+          "status": {"enum": ["implemented", "simulated", "contract-only", "untested"]},
+          "evidence": {"type": "string"},
+          "claim_boundary": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

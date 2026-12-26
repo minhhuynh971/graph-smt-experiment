@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Policy xmlns="urn:oasis:names:tc:xacml:3.0:core:schema:wd-17" PolicyId="abs-counterexample"
+ RuleCombiningAlgId="urn:oasis:names:tc:xacml:1.0:rule-combining-algorithm:permit-overrides">
+ <Target/>
+ <Rule RuleId="abs-rule" Effect="Permit">
+  <Target/>
+  <Condition>
+   <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:integer-equal">
+    <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:integer-abs">
+     <Apply FunctionId="urn:oasis:names:tc:xacml:1.0:function:integer-one-and-only">
+      <AttributeDesignator AttributeId="x" Category="urn:oasis:names:tc:xacml:1.0:subject-category:access-subject" DataType="http://www.w3.org/2001/XMLSchema#integer" MustBePresent="true"/>
+     </Apply>
+    </Apply>
+    <AttributeValue DataType="http://www.w3.org/2001/XMLSchema#integer">1</AttributeValue>
+   </Apply>
+  </Condition>
+ </Rule>
+</Policy>

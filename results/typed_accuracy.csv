@@ -1,0 +1,2 @@
+dataset,N,candidates,independent_redundant,true_positive,false_positive,false_negative,precision,independent_recall,sequential_removed,remaining,final_equivalent
+typed_accuracy,11,7,8,7,0,1,1.0,0.875,7,4,True

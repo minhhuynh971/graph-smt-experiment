@@ -1,0 +1,25 @@
+{
+  "attributes": [
+    {
+      "id": "x",
+      "side": "environment",
+      "kind": "time",
+      "domain": [
+        "11:59:59",
+        "12:00:00",
+        "12:00:01"
+      ]
+    },
+    {
+      "id": "action",
+      "side": "action",
+      "kind": "categorical",
+      "domain": [
+        "read",
+        "write"
+      ]
+    }
+  ],
+  "action_id": "action",
+  "fixed_timezone": "Z"
+}

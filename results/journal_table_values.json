@@ -1,0 +1,72 @@
+{
+  "table4": {
+    "confirmatory_runs": 95,
+    "continue_occurrences": 338,
+    "generated_redundancy_policies": 20,
+    "stateful_cells": 9,
+    "typed_occurrences": 11
+  },
+  "table5": {
+    "participant_calls_avoided": 10155,
+    "participant_exact_calls": 10250,
+    "participant_false_rejections": 0,
+    "participant_precision": 1.0,
+    "participant_recall": 1.0,
+    "redundancy_calls_avoided": 235,
+    "redundancy_missed": 40,
+    "redundancy_precision": 1.0,
+    "redundancy_recall": 0.7402597402597403
+  },
+  "table6": {
+    "filtered_calls_median": 1,
+    "filtered_ms_median": 1.510267,
+    "fresh_exact_calls_median": 100,
+    "fresh_exact_ms_median": 62.117829,
+    "incremental_exact_ms_median": 6.350014,
+    "runtime_ratio_cell_max": 78.572093,
+    "runtime_ratio_cell_min": 11.405715,
+    "runtime_ratio_overall_median": 41.874764416
+  },
+  "table7": {
+    "certified_safe": 95,
+    "guard_local_loss_per_case": [
+      1
+    ],
+    "loss_outside_guard": 0,
+    "residual_witnesses": 0,
+    "whole_rule_loss_per_case": [
+      2
+    ],
+    "whole_rule_must_allow_failures_per_case": [
+      1
+    ]
+  },
+  "table8": {
+    "after_initial_normalization": [
+      5,
+      6
+    ],
+    "after_repair": [
+      5,
+      6
+    ],
+    "final_occurrences": [
+      5,
+      6
+    ],
+    "final_only_occurrences": [
+      5,
+      6
+    ],
+    "initial_sizes": [
+      25,
+      100,
+      200
+    ],
+    "no_normalization_after_repair": [
+      25,
+      100,
+      200
+    ]
+  }
+}

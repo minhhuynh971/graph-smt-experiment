@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/journal/trace-template.schema.json",
+  "title": "Neutral two-event trace-template case",
+  "type": "object",
+  "required": ["schema", "action_id", "attributes", "template", "trace"],
+  "properties": {
+    "schema": {"const": "trace-template-case/1.0"},
+    "action_id": {"type": "string", "minLength": 1},
+    "attributes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "domain"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["categorical", "ordinal", "integer", "real", "boolean", "time", "hierarchical"]},
+          "domain": {"type": "array", "minItems": 1},
+          "parents": {
+            "type": "array",
+            "items": {"type": "array", "minItems": 2, "maxItems": 2}
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "template": {
+      "type": "object",
+      "required": ["family", "exact", "binding_attribute_ids", "prerequisite", "terminal"],
+      "properties": {
+        "family": {"enum": ["insert-delete", "forbidden-transitive", "protected-state-modification"]},
+        "exact": {"type": "boolean"},
+        "binding_attribute_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "prerequisite": {"$ref": "#/$defs/pattern"},
+        "terminal": {"$ref": "#/$defs/pattern"}
+      },
+      "additionalProperties": false
+    },
+    "trace": {"type": "array", "items": {"type": "object"}}
+  },
+  "$defs": {
+    "predicate": {
+      "type": "object",
+      "required": ["attribute_id", "op", "value"],
+      "properties": {
+        "attribute_id": {"type": "string"},
+        "op": {"enum": ["eq", "lt", "le", "gt", "ge", "in-subtree"]},
+        "value": {}
+      },
+      "additionalProperties": false
+    },
+    "pattern": {
+      "type": "object",
+      "required": ["action", "predicates"],
+      "properties": {
+        "action": {},
+        "predicates": {"type": "array", "items": {"$ref": "#/$defs/predicate"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

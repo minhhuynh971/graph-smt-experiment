@@ -1,0 +1,48 @@
+{
+  "schema": "deployment-conformance/1.0",
+  "scope": "single enforcement point; immutable in-memory replacement; no persistent multi-view transaction implementation",
+  "capabilities": [
+    {
+      "id": "complete-in-memory-policy-replacement",
+      "status": "implemented",
+      "evidence": "src/abac_filter_verify/rewrite.py and occurrence-local fidelity tests",
+      "claim_boundary": "The process returns a complete immutable replacement tuple in memory."
+    },
+    {
+      "id": "fail-closed-analysis-result-handling",
+      "status": "implemented",
+      "evidence": "src/abac_filter_verify/pipeline.py and injected inconclusive tests",
+      "claim_boundary": "Inconclusive participant, rewrite, and safety outcomes do not produce an unsupported certificate."
+    },
+    {
+      "id": "persistent-atomic-publication",
+      "status": "contract-only",
+      "evidence": "docs/deployment-contract.md",
+      "claim_boundary": "No persistent multi-view atomic publication implementation is supplied."
+    },
+    {
+      "id": "persistent-rollback",
+      "status": "contract-only",
+      "evidence": "docs/deployment-contract.md",
+      "claim_boundary": "Rollback sequencing is specified but not executed against a persistent store."
+    },
+    {
+      "id": "version-mismatch-recovery",
+      "status": "contract-only",
+      "evidence": "docs/deployment-contract.md",
+      "claim_boundary": "Version mismatch is required to fail closed; no deployment integration test is claimed."
+    },
+    {
+      "id": "crash-recovery",
+      "status": "contract-only",
+      "evidence": "docs/deployment-contract.md",
+      "claim_boundary": "Crash recovery is an architectural requirement rather than measured behavior."
+    },
+    {
+      "id": "dependency-invalidation-and-reuse",
+      "status": "simulated",
+      "evidence": "src/abac_filter_verify/dependencies.py and Round 2 targeted-control/validation records",
+      "claim_boundary": "Closure and hash gates are tested; no production persistent cache transaction is implemented."
+    }
+  ]
+}
